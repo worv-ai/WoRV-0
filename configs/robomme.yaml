@@ -1,0 +1,22 @@
+server:
+  url: ws://localhost:8000
+  # Long demonstrations can exceed the default 30 s timeout.
+  timeout: 600
+
+docker:
+  image: ghcr.io/worv-ai/vla-evaluation-harness-public/robomme:0.11.0
+
+output_dir: runs/robomme
+
+benchmarks:
+  - benchmark: vla_eval.benchmarks.robomme.benchmark:RoboMMEBenchmark
+    subname: test
+    episodes_per_task: 50
+    params:
+      action_space: joint_angle
+      dataset: test
+      max_steps: 1300
+      send_wrist_image: true
+      send_state: true
+      send_video_history: true
+      send_subgoal: false

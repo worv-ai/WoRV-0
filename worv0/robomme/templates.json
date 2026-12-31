@@ -1,0 +1,1778 @@
+{
+ "BinFill": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814662380211,
+      -0.02000106466925036,
+      -0.0673989029938698
+     ],
+     "axes": [
+      [
+       9.250640868461005e-05,
+       -1.0000001191711412,
+       -9.641692452797784e-05
+      ],
+      [
+       1.0000001191707923,
+       9.250639453853804e-05,
+       -2.4125786829942845e-09
+      ],
+      [
+       1.1343664736089215e-08,
+       -9.641692348515046e-05,
+       1.0000000000003724
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "ButtonUnmask": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814662380211,
+      -0.02000106466925036,
+      -0.0673989029938698
+     ],
+     "axes": [
+      [
+       9.250640868461005e-05,
+       -1.0000001191711412,
+       -9.641692452797784e-05
+      ],
+      [
+       1.0000001191707923,
+       9.250639453853804e-05,
+       -2.4125786829942845e-09
+      ],
+      [
+       1.1343664736089215e-08,
+       -9.641692348515046e-05,
+       1.0000000000003724
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "ButtonUnmaskSwap": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=0.5 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 0.5,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814662380211,
+      -0.02000106466925036,
+      -0.0673989029938698
+     ],
+     "axes": [
+      [
+       9.250640868461005e-05,
+       -1.0000001191711412,
+       -9.641692452797784e-05
+      ],
+      [
+       1.0000001191707923,
+       9.250639453853804e-05,
+       -2.4125786829942845e-09
+      ],
+      [
+       1.1343664736089215e-08,
+       -9.641692348515046e-05,
+       1.0000000000003724
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "InsertPeg": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814447563036,
+      -0.020001063170489965,
+      -0.06739887923965633
+     ],
+     "axes": [
+      [
+       9.268522265400947e-05,
+       -0.9999999407007141,
+       -9.646452971523315e-05
+      ],
+      [
+       0.9999999408661672,
+       9.268519583619197e-05,
+       -2.899764126509238e-09
+      ],
+      [
+       1.1839222433518633e-08,
+       -9.646452818147195e-05,
+       0.9999999998346314
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "MoveCube": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814409352969,
+      -0.02000106063236853,
+      -0.06739890264142878
+     ],
+     "axes": [
+      [
+       9.262561593511171e-05,
+       -0.9999999988480818,
+       -9.645691839543681e-05
+      ],
+      [
+       1.000000000412538,
+       9.262559028636009e-05,
+       2.908087888512725e-08
+      ],
+      [
+       -2.014191092154651e-08,
+       -9.645692036187043e-05,
+       0.9999999984356307
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "PatternLock": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper, holding a stick. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649815965548777,
+      -0.02000106625818943,
+      -0.06739890466064397
+     ],
+     "axes": [
+      [
+       9.256496987728454e-05,
+       -1.0000001155601712,
+       -9.64836876941656e-05
+      ],
+      [
+       1.0000001281689972,
+       9.260317522372223e-05,
+       2.8824437977613827e-09
+      ],
+      [
+       6.0939286523180995e-09,
+       -9.648296533862946e-05,
+       0.9999999904865502
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "PickHighlight": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814662380211,
+      -0.02000106466925036,
+      -0.0673989029938698
+     ],
+     "axes": [
+      [
+       9.250640868461005e-05,
+       -1.0000001191711412,
+       -9.641692452797784e-05
+      ],
+      [
+       1.0000001191707923,
+       9.250639453853804e-05,
+       -2.4125786829942845e-09
+      ],
+      [
+       1.1343664736089215e-08,
+       -9.641692348515046e-05,
+       1.0000000000003724
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "PickXtimes": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814662380211,
+      -0.02000106466925036,
+      -0.0673989029938698
+     ],
+     "axes": [
+      [
+       9.250640868461005e-05,
+       -1.0000001191711412,
+       -9.641692452797784e-05
+      ],
+      [
+       1.0000001191707923,
+       9.250639453853804e-05,
+       -2.4125786829942845e-09
+      ],
+      [
+       1.1343664736089215e-08,
+       -9.641692348515046e-05,
+       1.0000000000003724
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "RouteStick": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper, holding a stick. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814233473347,
+      -0.020001084109490395,
+      -0.06739889839376997
+     ],
+     "axes": [
+      [
+       9.261089022593555e-05,
+       -1.0000000337851052,
+       -9.644586070223194e-05
+      ],
+      [
+       0.9999999820463406,
+       9.268577103813042e-05,
+       -6.945127194149359e-09
+      ],
+      [
+       1.5879633758630335e-08,
+       -9.644585239384284e-05,
+       1.0000000126198902
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "StopCube": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=0.5 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 0.5,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814662380211,
+      -0.02000106466925036,
+      -0.0673989029938698
+     ],
+     "axes": [
+      [
+       9.250640868461005e-05,
+       -1.0000001191711412,
+       -9.641692452797784e-05
+      ],
+      [
+       1.0000001191707923,
+       9.250639453853804e-05,
+       -2.4125786829942845e-09
+      ],
+      [
+       1.1343664736089215e-08,
+       -9.641692348515046e-05,
+       1.0000000000003724
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "SwingXtimes": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814662380211,
+      -0.02000106466925036,
+      -0.0673989029938698
+     ],
+     "axes": [
+      [
+       9.250640868461005e-05,
+       -1.0000001191711412,
+       -9.641692452797784e-05
+      ],
+      [
+       1.0000001191707923,
+       9.250639453853804e-05,
+       -2.4125786829942845e-09
+      ],
+      [
+       1.1343664736089215e-08,
+       -9.641692348515046e-05,
+       1.0000000000003724
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "VideoPlaceButton": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.0464981460042926,
+      -0.02000106268353639,
+      -0.0673988766524203
+     ],
+     "axes": [
+      [
+       9.268522245575444e-05,
+       -0.9999999994057868,
+       -9.640621868084516e-05
+      ],
+      [
+       0.999999999579917,
+       9.268520387077543e-05,
+       1.4357533443794762e-08
+      ],
+      [
+       -5.4178406536463625e-09,
+       -9.640622148310788e-05,
+       0.9999999998259045
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "VideoPlaceOrder": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814278461112,
+      -0.02000106376289332,
+      -0.06739887190327132
+     ],
+     "axes": [
+      [
+       9.26852221775719e-05,
+       -0.9999999397745791,
+       -9.63480591874798e-05
+      ],
+      [
+       0.9999999399595414,
+       9.268520664373306e-05,
+       8.936862083732911e-09
+      ],
+      [
+       -6.730131820734023e-12,
+       -9.634805901684723e-05,
+       0.9999999998150633
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "VideoRepick": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814145508636,
+      -0.020001066959484448,
+      -0.06739886931616529
+     ],
+     "axes": [
+      [
+       9.26852223052798e-05,
+       -0.9999999397813016,
+       -9.645894152733708e-05
+      ],
+      [
+       0.9999999399752556,
+       9.268521493977199e-05,
+       2.6802932232930067e-08
+      ],
+      [
+       -1.786642991527977e-08,
+       -9.645894108597849e-05,
+       0.9999999998060485
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "VideoUnmask": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814662380211,
+      -0.02000106466925036,
+      -0.0673989029938698
+     ],
+     "axes": [
+      [
+       9.250640868461005e-05,
+       -1.0000001191711412,
+       -9.641692452797784e-05
+      ],
+      [
+       1.0000001191707923,
+       9.250639453853804e-05,
+       -2.4125786829942845e-09
+      ],
+      [
+       1.1343664736089215e-08,
+       -9.641692348515046e-05,
+       1.0000000000003724
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ },
+ "VideoUnmaskSwap": {
+  "system": "You are WoRV-0. One Franka Panda arm with a parallel gripper. Decide when the last act's time is up, on a 0.1 s grid, from the frame at each decision (watching: every 10 Hz frame). Robot base cm, +x forward, +z up.\nstate: pose. Pose = x y z, first two rotation columns, opening (0 closed, 1 open).\nLatest views: K fx fy cx cy on a 0-1000 grid, C optical center, R row-major image-to-base (right down forward). d=R[(x-cx)/fx,(y-cy)/fy,1]. At assumed support plus center height h use t=(h-Cz)/dz and C+t*d.\nfront K 500 500 500 500 C 91.5 0 40 R 0 0.89443 -0.44721 1 0 0 0 -0.44721 -0.89443\nLast reports finger gap and endpoint error. A blocked close need not be a secure grasp.\nAt a subtask start or retry plan the pick and destination in front. Hover, recheck in the wrist, correct then descend. Verify after release before saying a placement done.\nEnd each control turn with one act line: act: ak4 <arm> ; next <n>. Per arm: hold, continue (keep the running plan, then optional keys), or keys separated by |. A key: x y z (gripper tip, robot base cm, 1 decimal) a1 a2 a3 b1 b2 b3 (first two rotation columns, 3 decimals), = repeating a group of the previous key (first key: the commanded pose), or rest (the start posture); then the mode: pass (no stop), stop, touch (stop onto a contact, slowing near it) or free (stop, joint-space move); then @auto (as fast as the robot allows) or @<steps> only where the task needs that arrival time (20 Hz control steps from now); optional g<opening> (0 closed, 1 open) on arrival, dwell <steps> or wait grip or wait arm after it, track <vx vy vz> (cm/s: the key moves with a moving object), sync (both arms arrive together). Keys may reach past the next decision. next <steps>: when you decide again at the latest, between D_min=0.1 s and D_max=1 s, a multiple of 2; a guard's end or a finished plan comes earlier. The state reports each arm's commanded velocity, destination, steps left and execution status.\nBefore the act write only what applies, in this order: see: what the frames since the last decision show that this decision uses (a reading, a cue, where the target is from the tip); memory: a fact the views just showed that a later step needs, said once; transition: the running subtask ended, with its outcome (done, not done when no frame confirmed it, failed: <why> or aborted: <why>), named (<subtask>: <outcome>, ...) when several end or it is not the last planned one; think: how the next step follows from what you know; plan: the subtask that starts now (again on a retry or before a wrist recheck), its target in words or a grounding line per target with a known position (camera, point_2d, h, t and C+t*d, tip offset when it is near, or out of view). Places are robot base cm, (x, y) on the front image (0-1000) or the task's own named cells. A turn without an act (watching) writes only see and memory lines, or nothing.",
+  "cameras": [
+   "front",
+   "wrist"
+  ],
+  "header": {
+   "rates": {
+    "control_hz": 20,
+    "obs_hz": 10,
+    "decision_s": 0.1,
+    "row_s": 0.1,
+    "act_hz": 20,
+    "act_max_s": 1.0,
+    "obs_at_decision": true
+   },
+   "hz": 20,
+   "span_cm": 8.0,
+   "bases": [
+    {
+     "p": [
+      -0.6150000095367432,
+      7.275957614183426e-11,
+      -1.4901161193847656e-08
+     ],
+     "R": [
+      [
+       1.0,
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    }
+   ]
+  },
+  "rig": {
+   "fixed": "front",
+   "camera": {
+    "center": [
+     0.30000001192092896,
+     0.0,
+     0.4000000059604645
+    ],
+    "axes": [
+     [
+      -1.1920928955078125e-07,
+      0.8944272994995117,
+      -0.447213739156723
+     ],
+     [
+      1.0000001192092896,
+      1.1920928955078125e-07,
+      0.0
+     ],
+     [
+      0.0,
+      -0.447213739156723,
+      -0.8944271206855774
+     ]
+    ],
+    "k": [
+     500.0,
+     500.0,
+     500.0,
+     500.0
+    ]
+   },
+   "mounts": {
+    "wrist": {
+     "center": [
+      0.04649814662380211,
+      -0.02000106466925036,
+      -0.0673989029938698
+     ],
+     "axes": [
+      [
+       9.250640868461005e-05,
+       -1.0000001191711412,
+       -9.641692452797784e-05
+      ],
+      [
+       1.0000001191707923,
+       9.250639453853804e-05,
+       -2.4125786829942845e-09
+      ],
+      [
+       1.1343664736089215e-08,
+       -9.641692348515046e-05,
+       1.0000000000003724
+      ]
+     ],
+     "k": [
+      500.0,
+      500.0,
+      500.0,
+      500.0
+     ]
+    }
+   }
+  }
+ }
+}

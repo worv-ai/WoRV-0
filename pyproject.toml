@@ -1,0 +1,68 @@
+[project]
+name = "worv0"
+version = "0.1.0"
+description = "WoRV-0 inference and evaluation"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+
+[dependency-groups]
+inference = [
+    "vllm==0.36.0",
+    "vla-eval==0.11.0",
+    "toppra==0.6.11",
+    "numpy",
+    "scipy",
+    "pillow",
+    "av",
+    "pyarrow",
+]
+
+dev = ["ruff"]
+base = [
+    "transformers==5.25.1",
+    "torch==2.14.0",
+    "torchvision==0.29.2",
+    "pillow",
+]
+data = [
+    "epishelf>=0.4.0",
+    "huggingface-hub",
+    "numpy",
+    "pillow",
+    "pyarrow",
+]
+mind2act = [
+    "vla-eval==0.11.0",
+    "websockets==15.0.1",
+    "pillow==11.3.0",
+    "toppra==0.6.11",
+    "numpy==1.26.0",
+    "scipy==1.15.3",
+    "numba==0.59.1",
+]
+
+[tool.uv]
+exclude-newer = "2026-12-31T00:00:00Z"
+default-groups = ["inference"]
+conflicts = [[{group = "inference"}, {group = "base"}, {group = "mind2act"}]]
+
+[tool.uv.dependency-groups]
+inference = {requires-python = "==3.12.*"}
+base = {requires-python = "==3.12.*"}
+data = {requires-python = "==3.12.*"}
+mind2act = {requires-python = "==3.11.*"}
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["worv0"]
+
+[tool.ruff]
+line-length = 119
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
